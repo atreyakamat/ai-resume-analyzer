@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AI Resume Analyzer
 
-# Run and deploy your AI Studio app
+Upload a resume and get written feedback, stronger bullet points and tips for passing applicant tracking systems (ATS). The app calls itself Glacier AI on screen.
 
-This contains everything you need to run your app locally.
+## What it does
 
-View your app in AI Studio: https://ai.studio/apps/8db8cf7e-6bc0-4858-89a0-e288a3a0e1b1
+- Takes a PDF of up to 5 MB and reads the text from it.
+- Sends the text to Google Gemini and returns:
+  - overall feedback
+  - rewritten bullet points
+  - ATS tips
+  - a rewritten summary
 
-## Run Locally
+## Stack
 
-**Prerequisites:**  Node.js
+Next.js 15, React, TypeScript, Tailwind CSS, `pdfjs` and the Gemini API.
 
+## Run it
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run dev     # http://localhost:3000
+```
+
+Set `NEXT_PUBLIC_GEMINI_API_KEY` in `.env.local`. That is the name the code reads today; `.env.example` still says `GEMINI_API_KEY`.
+
+## Known gaps
+
+- Next.js can include any variable starting with `NEXT_PUBLIC_` in browser code. Rename the key to a server-only name before hosting this publicly.
+- The upload text mentions DOCX, but only PDF files are accepted.
